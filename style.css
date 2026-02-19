@@ -1,0 +1,226 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Montserrat", "Poppins", sans-serif;
+}
+
+/* 🎥 Page Load + Background */
+body {
+  height: 100vh;
+  opacity: 0;
+  animation:
+    pageFadeIn 1.6s ease forwards,
+    cinematicBG 22s ease infinite;
+
+  background: linear-gradient(
+    -45deg,
+    #1a1f36,
+    #2b2d42,
+    #3a4f7a,
+    #1f3c88
+  );
+
+  background-size: 400% 400%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* 🎞 Fade In */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 🎬 Gradient Motion */
+@keyframes cinematicBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ✨ Ambient Glow */
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  filter: blur(110px);
+  animation: floatGlow 22s infinite alternate ease-in-out;
+  z-index: 0;
+}
+
+body::before {
+  background: radial-gradient(circle, rgba(120, 180, 255, 0.18), transparent 70%);
+}
+
+body::after {
+  background: radial-gradient(circle, rgba(180, 140, 255, 0.15), transparent 70%);
+  animation-delay: 10s;
+}
+
+@keyframes floatGlow {
+  from { transform: translate(-180px, -180px); }
+  to { transform: translate(280px, 280px); }
+}
+
+/* 📦 Container */
+.container {
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+/* 💎 Glass Card */
+.glass-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(22px);
+  border-radius: 24px;
+  padding: 36px;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.65),
+    0 0 45px rgba(120, 180, 255, 0.15);
+
+  transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+
+/* 🚀 Hover Lift */
+.glass-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow:
+    0 35px 90px rgba(0, 0, 0, 0.75),
+    0 0 65px rgba(120, 180, 255, 0.25);
+}
+
+/* ✨ Glass Shine */
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.12),
+    transparent 80%
+  );
+  animation: shineMove 7s infinite;
+  pointer-events: none;
+}
+
+@keyframes shineMove {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* 🎬 Title */
+.glass-card h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+
+  background: linear-gradient(135deg, #8fd3f4, #c77dff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 🔍 Search */
+.search-box {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 14px;
+}
+
+.search-box input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.search-box input:focus {
+  box-shadow: 0 0 0 2px rgba(140, 190, 255, 0.4);
+  outline: none;
+}
+
+/* 🔘 Button */
+.search-box button {
+  padding: 14px 20px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+
+  background: linear-gradient(135deg, #8fd3f4, #6a82fb);
+  color: #ffffff;
+  transition: all 0.4s ease;
+}
+
+.search-box button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(106, 130, 251, 0.5);
+}
+
+/* 🌦 Weather Info */
+.weather-info {
+  text-align: center;
+}
+
+.weather-info h2 {
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+
+.weather-info p {
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+/* 🌈 Weather Themes */
+body.clear {
+  background: linear-gradient(-45deg, #1f4037, #3a5f7d);
+}
+
+body.clouds {
+  background: linear-gradient(-45deg, #2c3e50, #4b6584);
+}
+
+body.rain {
+  background: linear-gradient(-45deg, #1b2a41, #324a5f);
+}
+
+body.snow {
+  background: linear-gradient(-45deg, #4ca1af, #c4e0e5);
+}
+
+body.thunderstorm {
+  background: linear-gradient(-45deg, #232526, #414345);
+}
